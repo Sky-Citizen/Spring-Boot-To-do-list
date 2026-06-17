@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Login</title>
+
+    <style>
+
+        :root {
+           --primary-color: #4e73df;
+           --secondary-color: #2e59d9;
+           --accent-color: #36b9cc;
+           --success-color: #1cc88a;
+           --warning-color: #f6c23e;
+           --danger-color: #e74a3b;
+       }
+
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       }
+
+       body {
+           background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           min-height: 100vh;
+           padding: 20px;
+       }
+
+       .login-container {
+           width: 100%;
+           max-width: 450px;
+           background-color: white;
+           border-radius: 15px;
+           box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+           overflow: hidden;
+           padding: 40px;
+       }
+
+       .logo {
+           text-align: center;
+           margin-bottom: 30px;
+       }
+
+       .logo i {
+           font-size: 50px;
+           color: #6a11cb;
+           margin-bottom: 15px;
+       }
+
+       .logo h1 {
+           color: #333;
+           font-size: 28px;
+           font-weight: 600;
+       }
+
+       .alert {
+           padding: 12px 15px;
+           border-radius: 8px;
+           margin-bottom: 20px;
+           font-size: 14px;
+           display: flex;
+           align-items: center;
+           gap: 10px;
+       }
+
+       .alert-error {
+           background-color: #ffeaea;
+           color: #d32f2f;
+           border: 1px solid #ffcdd2;
+       }
+
+       .alert-success {
+           background-color: #e8f5e9;
+           color: #2e7d32;
+           border: 1px solid #c8e6c9;
+       }
+
+       .alert-logout {
+           background-color: #e3f2fd;
+           color: #1565c0;
+           border: 1px solid #bbdefb;
+       }
+
+       .form-group {
+           margin-bottom: 25px;
+       }
+
+       .form-group label {
+           display: block;
+           margin-bottom: 8px;
+           color: #555;
+           font-size: 14px;
+           font-weight: 500;
+       }
+
+       .input-with-icon {
+           position: relative;
+       }
+
+       .input-with-icon i {
+           position: absolute;
+           left: 15px;
+           top: 50%;
+           transform: translateY(-50%);
+           color: #888;
+       }
+
+       .form-control {
+           width: 100%;
+           padding: 14px 15px 14px 45px;
+           border: 1px solid #ddd;
+           border-radius: 8px;
+           font-size: 16px;
+           transition: all 0.3s;
+       }
+
+       .form-control:focus {
+           border-color: #6a11cb;
+           box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+           outline: none;
+       }
+
+       .error-message {
+           color: #d32f2f;
+           font-size: 12px;
+           margin-top: 5px;
+           display: flex;
+           align-items: center;
+           gap: 5px;
+       }
+
+       .form-options {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           margin-bottom: 25px;
+       }
+
+       .remember-me {
+           display: flex;
+           align-items: center;
+       }
+
+       .remember-me input {
+           margin-right: 8px;
+           width: 18px;
+           height: 18px;
+           accent-color: #6a11cb;
+       }
+
+       .forgot-password {
+           color: #6a11cb;
+           text-decoration: none;
+           font-size: 14px;
+           transition: color 0.3s;
+       }
+
+       .forgot-password:hover {
+           color: #2575fc;
+           text-decoration: underline;
+       }
+
+       .btn-login {
+           width: 100%;
+           padding: 14px;
+           background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+           border: none;
+           border-radius: 8px;
+           color: white;
+           font-size: 16px;
+           font-weight: 600;
+           cursor: pointer;
+           transition: all 0.3s;
+           margin-bottom: 30px;
+       }
+
+       .btn-login:hover {
+           transform: translateY(-2px);
+           box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+       }
+
+       .divider {
+           text-align: center;
+           position: relative;
+           margin-bottom: 25px;
+           color: #777;
+           font-size: 14px;
+       }
+
+       .divider::before,
+       .divider::after {
+           content: "";
+           position: absolute;
+           top: 50%;
+           width: 40%;
+           height: 1px;
+           background-color: #ddd;
+       }
+
+       .divider::before {
+           left: 0;
+       }
+
+       .divider::after {
+           right: 0;
+       }
+
+       .signup-text {
+           text-align: center;
+           margin-bottom: 20px;
+           color: #666;
+           font-size: 14px;
+       }
+
+       .social-login {
+           display: flex;
+           justify-content: center;
+           gap: 15px;
+       }
+
+       .social-btn {
+           width: 50px;
+           height: 50px;
+           border-radius: 50%;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           color: white;
+           font-size: 20px;
+           cursor: pointer;
+           transition: transform 0.3s, box-shadow 0.3s;
+       }
+
+       .social-btn:hover {
+           transform: translateY(-3px);
+           box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+       }
+
+       .facebook {
+           background-color: #3b5998;
+       }
+
+       .twitter {
+           background-color: #1da1f2;
+       }
+
+       .google {
+           background-color: #dd4b39;
+       }
+
+       @media (max-width: 480px) {
+           .login-container {
+               padding: 30px 25px;
+           }
+
+           .form-options {
+               flex-direction: column;
+               align-items: flex-start;
+               gap: 15px;
+           }
+       }
+    </style>
+
+</head>
+<body>
+<div class="login-container">
+    <div class="logo">
+        <i class="fas fas-user-circle"></i>
+        <h1>Login to Continue</h1>
+    </div>
+
+    <!-- Thymeleaf Alert Messages -->
+    <div th:if="${param.error}" class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>Invalid username or password. Please try again.</span>
+    </div>
+
+    <div th:if="${param.logout}" class="alert alert-logout">
+        <i class="fas fa-info-circle"></i>
+        <span>You have been logged out successfully.</span>
+    </div>
+
+    <div th:if="${param.registered}" class="alert alert-success">
+        <i class="fas fa-check-circle"></i>
+        <span>Registration successful! Please log in with your credentials.</span>
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <!-- CSRF Token for Security -->
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+        <div class="form-group">
+            <label for="username">Email</label>
+            <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input type="email"
+                       id="username"
+                       name="username"
+                       class="form-control"
+                       placeholder="johndoe@example.com"
+                       th:value="${username != null} ? ${username} : ''"
+                       required
+                       autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+            </div>
+            <div class="form-options">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember-me" name="remember-me">
+                    <label for="remember-me">Remember me</label>
+                </div>
+                <a th:href="@{/forgot-password}" class="forgot-password">Forgot password?</a>
+
+            </div>
+            <button type="submit" class="btn-login">LOGIN</button>
+        </div>
+
+    </form>
+    <div class="divider">or sign up using</div>
+
+    <div class="social-login">
+        <a th:href="@{/oauth2/authorization/facebook}" class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a th:href="@{/oauth2/authorization/twitter}" class="social-btn twitter">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a th:href="@{/oauth2/authorization/google}" class="social-btn google">
+            <i class="fab fa-google"></i>
+        </a>
+    </div>
+
+    <div class="signup-text">
+        Don't have an account? <a th:href="@{/signup}">Sign up here</a>
+    </div>
+
+</div>
+</body>
+</html>

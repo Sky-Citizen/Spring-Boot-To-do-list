@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskManager - Your Personal Task Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #2e59d9;
+            --accent-color: #36b9cc;
+            --success-color: #1cc88a;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fc;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: #5a5c69;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            height: 100%;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(78, 115, 223, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .dashboard-preview {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: #f8f9fc;
+            padding: 1rem;
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .task-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e3e6f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            margin-right: 1rem;
+        }
+
+        .task-priority {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+
+        .priority-high {
+            background-color: var(--danger-color);
+        }
+
+        .priority-medium {
+            background-color: var(--warning-color);
+        }
+
+        .priority-low {
+            background-color: var(--success-color);
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            color: #5a5c69;
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 1px solid #e3e6f0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#" th:href="@{/}">
+            <i class="fas fa-tasks me-2"></i>TaskManager
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" th:href="@{/}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" th:href="@{/}">Service</a>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a class="btn btn-outline-primary me-2"  th:href="@{/login}">Sign In</a>
+                <a class="btn btn-primary" th:href="@{/signup}">Get Started</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">Organize Your Work & Life with TaskManager</h1>
+                <p class="hero-description">
+                    The ultimate task management app that helps you stay organized,
+                    boost productivity, and achieve your goals. Simple, intuitive, and powerful.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-light btn-lg" th:href="@{/signup}">
+                        <i class="fas fa-rocket me-2"></i>Get Started
+                    </a>
+                    <a href="#" class="btn btn-outline-light btn-lg" th:href="@{/features}">
+                        <i class="fas fa-play-circle me-2"></i>Watch Demo
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="dashboard-preview mt-5 mt-lg-0">
+                    <div class="dashboard-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">My Tasks</h6>
+                            <span class="badge bg-primary">4 tasks</span>
+                        </div>
+                    </div>
+                    <div class="task-list">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" class="form-check-input" checked>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">Complete project proposal</div>
+                                <small class="text-muted">First Task</small>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" class="form-check-input">
+                            </div>
+                            <div class="flex-grow-1">
+                                <div>Schedule team meeting</div>
+                                <small class="text-muted">Second Task</small>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" class="form-check-input">
+                            </div>
+                            <div class="flex-grow-1">
+                                <div>Research new tools</div>
+                                <small class="text-muted">Third Task</small>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" class="form-check-input" checked>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="text-decoration-line-through text-muted">Fourth Task</div>
+                                <small class="text-muted">Completed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="container mb-5">
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="stats-card">
+                <div class="stats-number">10K+</div>
+                <div class="stats-label">Active Users</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="stats-card">
+                <div class="stats-number">500K+</div>
+                <div class="stats-label">Tasks Completed</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="stats-card">
+                <div class="stats-number">98%</div>
+                <div class="stats-label">User Satisfaction</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="stats-card">
+                <div class="stats-number">24/7</div>
+                <div class="stats-label">Support Available</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section
+<section class="container mb-5">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h2 class="fw-bold">Powerful Features for Maximum Productivity</h2>
+            <p class="text-muted">Everything you need to organize your tasks and boost efficiency</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-list-check"></i>
+                </div>
+                <h4>Smart Task Management</h4>
+                <p class="text-muted">Create, organize, and prioritize tasks with ease. Set due dates, reminders, and categories.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Team Collaboration</h4>
+                <p class="text-muted">Share tasks, assign responsibilities, and track progress with your team in real-time.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Progress Tracking</h4>
+                <p class="text-muted">Visualize your productivity with charts and reports. Track completion rates and time spent.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h4>Smart Reminders</h4>
+                <p class="text-muted">Never miss a deadline with customizable notifications via email, push, or SMS.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h4>Cross-Platform Sync</h4>
+                <p class="text-muted">Access your tasks anywhere with our web, mobile, and desktop apps. Always in sync.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Secure & Private</h4>
+                <p class="text-muted">Your data is protected with enterprise-grade security and privacy controls.</p>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<!-- CTA Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Ready to Transform Your Productivity?</h2>
+        <p class="mb-4">Join thousands of professionals who use TaskManager to stay organized and achieve more.</p>
+        <a href="#" class="btn btn-light btn-lg" th:href="@{/register}">Start Your Journey</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">
+                    <i class="fas fa-tasks me-2"></i>TaskManager
+                </h5>
+                <p class="text-muted">The ultimate task management solution for individuals and teams.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-primary"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-primary"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-primary"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="#" class="text-primary"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6>Product</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/features}">Features</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/pricing}">Pricing</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/integrations}">Integrations</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/updates}">Updates</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6>Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/help}">Help Center</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/contact}">Contact Us</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/faq}">FAQ</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none" th:href="@{/community}">Community</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h6>Stay Updated</h6>
+                <p class="text-muted">Subscribe to our newsletter for the latest updates and tips.</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Your email address">
+                    <button class="btn btn-primary" type="button">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col text-center">
+                <p class="text-muted">&copy; 2023 TaskManager. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
